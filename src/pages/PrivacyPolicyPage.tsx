@@ -35,9 +35,7 @@ export function PrivacyPolicyPage() {
           <div>
             <p className="font-semibold text-white">Pre-Launch Draft Notice</p>
             <p className="mt-1">
-              This Privacy Policy summarizes the CreatorLENS on-device architecture and will be
-              reviewed and finalized with confirmed publisher and contact details prior to public
-              release.
+              This is a pre-launch draft. It describes the intended on-device processing model and must be checked against the complete app, website hosting configuration, third-party services, and applicable privacy requirements before public release.
             </p>
           </div>
         </div>

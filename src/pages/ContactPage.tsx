@@ -91,9 +91,7 @@ export function ContactPage() {
         </div>
 
         <Reveal className="mt-10 rounded-2xl border border-[#27272F] bg-[#111116] p-6 text-sm leading-relaxed text-[#A1A1AA]">
-          <strong className="text-white">Pre-Launch Note:</strong> CreatorLENS operates as a
-          lightweight static website without a backend form server. Official email addresses will be
-          enabled here prior to public launch.
+          <strong className="text-white">Contact Note:</strong> This website does not use a backend contact form. Please use the email links above to contact the individual developer.
         </Reveal>
       </div>
     </section>

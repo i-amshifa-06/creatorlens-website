@@ -35,8 +35,7 @@ export function TermsPage() {
           <div>
             <p className="font-semibold text-white">Pre-Launch Draft Notice</p>
             <p className="mt-1">
-              These Terms of Use will be finalized with confirmed publisher, governing law, and
-              contact details prior to public release.
+              These are pre-launch draft terms. The publisher and proposed jurisdiction are identified below; the terms still require legal review and finalization before public release.
             </p>
           </div>
         </div>

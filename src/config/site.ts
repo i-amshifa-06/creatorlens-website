@@ -43,19 +43,19 @@ export const SITE_CONFIG = {
 
   // Configure via .env / Vercel Environment Variables or directly below before launch
   contact: {
-    generalEmail: cleanEnv(import.meta.env.VITE_CONTACT_GENERAL_EMAIL),
-    supportEmail: cleanEnv(import.meta.env.VITE_CONTACT_SUPPORT_EMAIL),
-    businessEmail: cleanEnv(import.meta.env.VITE_CONTACT_BUSINESS_EMAIL),
-    unconfiguredNotice: 'Official contact address will be published at launch.',
+    generalEmail: cleanEnv(import.meta.env.VITE_CONTACT_GENERAL_EMAIL) ?? 'creatorlens.support@gmail.com',
+    supportEmail: cleanEnv(import.meta.env.VITE_CONTACT_SUPPORT_EMAIL) ?? 'creatorlens.support@gmail.com',
+    businessEmail: cleanEnv(import.meta.env.VITE_CONTACT_BUSINESS_EMAIL) ?? 'creatorlens.support@gmail.com',
+    unconfiguredNotice: 'Contact CreatorLENS using the email address shown on this page.',
   },
 
   // Configure via .env / Vercel Environment Variables or directly below before launch
   legal: {
-    entityName: cleanEnv(import.meta.env.VITE_LEGAL_ENTITY_NAME),
-    jurisdiction: cleanEnv(import.meta.env.VITE_LEGAL_JURISDICTION),
-    lastUpdated: 'Pre-Launch Draft — Pending Finalization',
-    unconfiguredEntityNotice: 'the CreatorLENS publisher (details to be finalized prior to public release)',
-    unconfiguredJurisdictionNotice: 'the applicable jurisdiction to be confirmed prior to public release',
+    entityName: cleanEnv(import.meta.env.VITE_LEGAL_ENTITY_NAME) ?? 'Mohiadeen Shifaul Kareem MI (individual developer)',
+    jurisdiction: cleanEnv(import.meta.env.VITE_LEGAL_JURISDICTION) ?? 'India',
+    lastUpdated: 'Pre-Launch Draft — Legal Review Pending',
+    unconfiguredEntityNotice: 'the CreatorLENS publisher',
+    unconfiguredJurisdictionNotice: 'India',
   },
 
   navigation: [
