@@ -31,11 +31,25 @@ interface FeatureCardProps {
 export function FeatureCard({ feature, compact = false }: FeatureCardProps) {
   const Icon = ICON_MAP[feature.iconName];
 
+  const badgeTone =
+    feature.statusType === 'verified-android'
+      ? 'border-[#8B5CF6]/40 bg-[#8B5CF6]/10 text-[#A78BFA]'
+      : 'border-[#27272F] bg-[#17171F] text-[#A1A1AA]';
+
   return (
     <article className="group flex flex-col justify-between rounded-2xl border border-[#27272F] bg-[#111116] p-6 transition-colors hover:border-[#8B5CF6]/40 hover:bg-[#17171F]/80">
       <div>
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#27272F] bg-[#17171F] text-[#A78BFA] transition-colors group-hover:border-[#8B5CF6]/40">
-          <Icon className="h-5 w-5" aria-hidden="true" />
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#27272F] bg-[#17171F] text-[#A78BFA] transition-colors group-hover:border-[#8B5CF6]/40">
+            <Icon className="h-5 w-5" aria-hidden="true" />
+          </div>
+          {!compact && (
+            <span
+              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${badgeTone}`}
+            >
+              {feature.statusLabel}
+            </span>
+          )}
         </div>
         <h3 className="mt-4 text-lg font-semibold text-white">{feature.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">{feature.summary}</p>

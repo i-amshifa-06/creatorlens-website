@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Automatically regenerated with your configured production URL during `npm run build` -->
   <url>
-    <loc>https://YOUR-VERCEL-PROJECT.vercel.app/</loc>
+    <loc>https://creatorlens-website.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>

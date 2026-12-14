@@ -1,9 +1,13 @@
+export type FeatureStatusType = 'verified-android' | 'hardware-dependent' | 'awaiting-hardware';
+
 export interface FeatureItem {
   id: string;
   title: string;
   summary: string;
   detail: string;
   availabilityNote: string;
+  statusLabel: string;
+  statusType: FeatureStatusType;
   iconName:
     | 'Layers'
     | 'Maximize2'
@@ -22,26 +26,32 @@ export const PRODUCT_FEATURES: FeatureItem[] = [
     title: 'Dual-Format Recording',
     summary: 'Capture 16:9 landscape and 9:16 portrait outputs from one recording session.',
     detail:
-      'Designed around a single camera session with an automatic device capability check. Simultaneous dual recording runs on supported devices, with post-recording crop fallback on devices that support one live encoder.',
-    availabilityNote: 'Recording mode depends on device hardware support',
+      'Runs an automatic on-device capability check. Simultaneous 1080p + portrait recording (Tier B) and post-recording portrait crop (Tier C) are verified on Android (Realme RMX3780); 4K dual recording (Tier A), additional Android devices, and physical iOS devices are awaiting hardware verification.',
+    availabilityNote: 'Hardware-dependent capability',
+    statusLabel: 'Verified on Android (Tier B & C)',
+    statusType: 'verified-android',
     iconName: 'Layers',
   },
   {
     id: '4k-recording',
     title: '4K Recording',
-    summary: 'High-resolution 4K capture for crisp landscape masters and clean portrait crops.',
+    summary: 'High-resolution 4K capture for widescreen masters and portrait crops.',
     detail:
-      'Supports 4K (3840×2160) capture profiles where supported by the device camera pipeline and video encoder, with clear resolution feedback in the camera interface.',
+      '4K (3840×2160) capture profiles (Tier A) are implemented in code and available only on devices with compatible camera sensors and encoders. Physical 4K Tier A hardware verification is still pending.',
     availabilityNote: 'Available on supported devices',
+    statusLabel: 'Awaiting 4K Hardware Verification',
+    statusType: 'awaiting-hardware',
     iconName: 'Maximize2',
   },
   {
     id: '60fps',
     title: 'Up to 60 FPS',
-    summary: 'Smooth frame rates for natural motion and fluid creator workflows.',
+    summary: 'Selectable frame rate profiles with automatic hardware limit clamping.',
     detail:
-      'Selectable frame rate profiles up to 60 FPS with automatic clamping to verified camera sensor and encoder limits so you know the exact rate before hitting record.',
+      'Frame rate selection and capability clamping logic are implemented and unit-tested. Actual 60 FPS capture depends on device hardware and is still awaiting physical high-FPS hardware verification.',
     availabilityNote: 'Available on supported devices',
+    statusLabel: 'Awaiting Hardware FPS Verification',
+    statusType: 'awaiting-hardware',
     iconName: 'Gauge',
   },
   {
@@ -49,26 +59,32 @@ export const PRODUCT_FEATURES: FeatureItem[] = [
     title: 'Professional Camera Controls',
     summary: 'Manual exposure, ISO, shutter, focus peaking, histogram, and zebra overlays.',
     detail:
-      'Built for creators who want predictable framing and exposure rather than unpredictable auto-shifts mid-take. Includes non-recorded framing guides and analysis overlays.',
+      'Manual control math, UI panels, and reduced-resolution GPU analysis shaders are implemented and unit-tested. Hardware manual camera controls and iOS device behavior are awaiting physical hardware verification.',
     availabilityNote: 'Available on supported devices',
+    statusLabel: 'Implemented · Hardware Check Pending',
+    statusType: 'hardware-dependent',
     iconName: 'Sliders',
   },
   {
     id: 'color-looks',
     title: 'Cinematic Color Looks',
-    summary: 'Built-in color looks and fine-grained grading controls right in the viewfinder.',
+    summary: 'Built-in color looks and manual grading sliders in the live viewfinder.',
     detail:
-      'Preview curated color looks and manual tone adjustments live on-device, with the option to keep recordings clean or bake your look on export.',
+      '10 built-in looks, 10 manual grading sliders, and the GPU shader pipeline are implemented. Live LUT preview is verified on Android (RMX3780); split-screen preview and baked MP4 export are awaiting hardware verification.',
     availabilityNote: 'On-device GPU pipeline',
+    statusLabel: 'Preview Verified · Export Pending',
+    statusType: 'hardware-dependent',
     iconName: 'Palette',
   },
   {
     id: 'custom-luts',
     title: 'Custom .cube LUT Support',
-    summary: 'Import your own 1D and 3D .cube LUTs (17, 33, or 65 grid sizes) from device storage.',
+    summary: 'Import 1D and 3D .cube LUTs (17, 33, or 65 grid sizes) from device storage.',
     detail:
-      'Load your personal color profiles using the system document picker with live preview and persistent look presets stored locally on your device.',
-    availabilityNote: 'Supports standard .cube LUT files',
+      'Standard .cube parsing, Android Storage Access Framework import, live GPU preview, and cold-restart persistence are verified on Android (RMX3780). iOS document picker runtime testing is pending.',
+    availabilityNote: 'Supports standard .cube files',
+    statusLabel: 'Verified on Android',
+    statusType: 'verified-android',
     iconName: 'FileCode2',
   },
   {
@@ -76,26 +92,32 @@ export const PRODUCT_FEATURES: FeatureItem[] = [
     title: 'Script Reader / Teleprompter',
     summary: 'Non-recorded on-screen teleprompter overlay with adjustable speed and mirror mode.',
     detail:
-      'Keep your talking points right next to the lens. Customize scroll speed, text size, line spacing, opacity, and mirror mode — excluded from your final video.',
-    availabilityNote: 'Included in the camera workflow',
+      'Supports custom scroll speed, text size, line spacing, opacity, and mirror mode while remaining excluded from recorded video. Verified in automated widget tests and visually confirmed on Android (RMX3780).',
+    availabilityNote: 'Included in camera workflow',
+    statusLabel: 'Verified on Android',
+    statusType: 'verified-android',
     iconName: 'ScrollText',
   },
   {
     id: 'creator-export',
     title: 'Creator-Friendly Export',
-    summary: 'Organized local media library with clean MP4 output and flexible export options.',
+    summary: 'Local media library with session grouping, rename, and MP4 export.',
     detail:
-      'Review takes, manage landscape and portrait clips together, rename or share recordings, and export cleanly to your device gallery.',
+      'Local SQLite session storage, crash recovery scanning, and export UI are implemented and tested in builds. Hardware playback, Media3/AVFoundation export, and system gallery sharing are awaiting full hardware verification.',
     availabilityNote: 'Local-first media management',
+    statusLabel: 'Implemented · Export Check Pending',
+    statusType: 'awaiting-hardware',
     iconName: 'Share2',
   },
   {
     id: 'no-watermark',
     title: 'No Forced Watermark',
-    summary: 'Your footage stays yours — clean recordings with 100% on-device processing.',
+    summary: 'Clean MP4 outputs with local on-device capture and processing.',
     detail:
-      'CreatorLENS processes video, audio, LUTs, and scripts locally on your device with no forced watermarks and no required cloud uploads.',
+      'Video capture, audio recording, LUT rendering, and export are engineered to run on-device without forced watermarks or cloud uploads during recording.',
     availabilityNote: 'On-device processing',
+    statusLabel: 'Implemented in Pipeline',
+    statusType: 'verified-android',
     iconName: 'ShieldCheck',
   },
 ];
@@ -109,32 +131,32 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What is CreatorLENS?',
     answer:
-      'CreatorLENS is a mobile camera application designed for modern content creators. Its core focus is helping you produce both landscape (16:9) and portrait (9:16) video from a single recording session, alongside creator-focused camera tools like a Script Reader and .cube LUT support.',
+      'CreatorLENS is a mobile camera application designed for modern content creators. Its core focus is helping you produce both landscape (16:9) and portrait (9:16) video from a single recording session, alongside creator-focused tools like a Script Reader and .cube LUT support.',
   },
   {
     question: 'Does CreatorLENS support Android?',
     answer:
-      'Yes. Android is our initial release platform. CreatorLENS is currently preparing for its Android launch — stay tuned for the official Google Play release announcement.',
+      'Yes. Android is our initial release platform. Core dual-format recording (Tier B & Tier C), custom .cube LUT import, and the Script Reader have been verified on our Android test device, while additional multi-device testing is ongoing ahead of launch.',
   },
   {
     question: 'Is iOS available?',
     answer:
-      'iOS support is currently in development. We will share release timelines and device compatibility details once iOS testing is complete.',
+      'iOS support is currently in development. Unsigned cloud builds and simulator tests have passed, while physical iPhone hardware verification is still pending.',
   },
   {
     question: 'Can I record in 4K?',
     answer:
-      '4K recording is supported on devices whose camera sensor and hardware video encoders support 4K capture profiles. Available resolutions and dual-format tiers depend on your specific device hardware.',
+      '4K recording (Tier A) is implemented in code for compatible devices, but physical 4K hardware verification is still pending. Final availability will depend on your device camera sensor and hardware encoders.',
   },
   {
     question: 'Does CreatorLENS support 60 FPS?',
     answer:
-      'Up to 60 FPS recording is available on supported devices and modes. CreatorLENS checks your device capabilities so frame rate options reflect what your hardware can reliably sustain.',
+      'Up to 60 FPS profiles and automatic hardware limit clamping are implemented in code, and physical 60 FPS hardware testing is still pending. Supported frame rates depend on your specific device.',
   },
   {
     question: 'Can I import custom LUTs?',
     answer:
-      'Yes. CreatorLENS supports importing standard 1D and 3D .cube LUT files (17, 33, and 65 grid sizes) from your device storage for live preview and color look presets.',
+      'Yes. CreatorLENS supports importing standard 1D and 3D .cube LUT files (17, 33, and 65 grid sizes) from device storage for live GPU preview and saved color presets (verified on Android).',
   },
   {
     question: 'Does it include a Script Reader?',
@@ -154,7 +176,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Does it work on all Android devices?',
     answer:
-      'Hardware capabilities vary across Android phones. CreatorLENS runs a quick on-device capability check to determine whether your phone supports simultaneous dual-format recording, post-recording portrait cropping, or single-format recording. Exact minimum device requirements will be announced at launch.',
+      'Hardware capabilities vary across Android phones. CreatorLENS runs an on-device capability check to determine whether your phone supports simultaneous dual-format recording, post-recording portrait cropping, or single-format recording. Exact minimum device requirements will be announced at launch.',
   },
 ];
 

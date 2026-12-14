@@ -13,7 +13,7 @@ export function Footer() {
           <div className="max-w-sm">
             <Link to="/" className="inline-flex items-center gap-2.5">
               <img
-                src="/creatorlens-icon.png"
+                src="/icon-192.png"
                 alt="CreatorLENS official app icon"
                 className="h-8 w-8 rounded-lg border border-[#27272F] object-cover"
                 width={32}

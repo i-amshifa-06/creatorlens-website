@@ -18,7 +18,7 @@ function resolveSiteUrl(): string {
     return `https://${vercelUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
   }
 
-  return 'https://YOUR-VERCEL-PROJECT.vercel.app';
+  return 'https://creatorlens-website.vercel.app';
 }
 
 interface RouteMeta {
@@ -210,5 +210,21 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (
+            id.includes('node_modules/react-dom') ||
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-router')
+          ) {
+            return 'react-vendor';
+          }
+          if (id.includes('node_modules/framer-motion')) {
+            return 'motion-vendor';
+          }
+        },
+      },
+    },
   },
 });

@@ -45,7 +45,7 @@ export function Navbar() {
           className="flex items-center gap-2.5 rounded-lg py-1 pr-2 text-white transition-opacity hover:opacity-90"
         >
           <img
-            src="/creatorlens-icon.png"
+            src="/icon-192.png"
             alt="CreatorLENS official app icon"
             className="h-8 w-8 rounded-lg border border-[#27272F] object-cover"
             width={32}

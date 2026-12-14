@@ -17,7 +17,7 @@ export function DownloadSection() {
 
           <div className="relative mx-auto max-w-2xl">
             <img
-              src="/creatorlens-icon.png"
+              src="/icon-192.png"
               alt="CreatorLENS app icon"
               className="mx-auto h-14 w-14 rounded-2xl border border-[#27272F] object-cover shadow-lg"
               width={56}

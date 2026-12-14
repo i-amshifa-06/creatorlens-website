@@ -12,7 +12,7 @@ const normalizeUrl = (url: string) => url.replace(/\/+$/, '');
 const resolvedSiteUrl = normalizeUrl(
   import.meta.env.VITE_SITE_URL?.trim() ||
     (typeof __SITE_URL__ !== 'undefined' ? __SITE_URL__ : '') ||
-    'https://YOUR-VERCEL-PROJECT.vercel.app',
+    'https://creatorlens-website.vercel.app',
 );
 
 const cleanEnv = (value: string | undefined): string | null => {

@@ -9,7 +9,7 @@ export function FeaturesPage() {
   useDocumentMeta({
     title: 'Features',
     description:
-      'Explore CreatorLENS features: dual-format 16:9 and 9:16 recording, 4K and 60 FPS on supported devices, custom .cube LUTs, Script Reader, and local-first export.',
+      'Explore CreatorLENS features and current hardware verification status across Android and iOS.',
     path: '/features',
   });
 
@@ -25,8 +25,9 @@ export function FeaturesPage() {
               Built for creators who shoot across formats.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
-              Every tool in CreatorLENS is designed to streamline mobile production — from dual
-              aspect-ratio framing and custom LUTs to an on-screen Script Reader.
+              Every tool in CreatorLENS is designed to streamline mobile production — with
+              transparent reporting on what is physically verified today versus awaiting broader
+              hardware testing.
             </p>
           </Reveal>
         </div>
@@ -45,13 +46,15 @@ export function FeaturesPage() {
               <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#A78BFA]" aria-hidden="true" />
               <div>
                 <h2 className="text-base font-semibold text-white">
-                  Hardware & Device Compatibility Notice
+                  Hardware & Platform Verification Status
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-                  Camera sensor resolutions, frame rates (including 4K and 60 FPS), manual controls,
-                  and simultaneous dual-format encoding depend on your device&apos;s hardware and
-                  operating system capabilities. CreatorLENS runs an on-device capability check to
-                  configure supported recording modes accurately for your phone.
+                  On Android, dual-format Tier B simultaneous recording, Tier C post-recording crop,
+                  custom .cube LUT import/preview, and the Script Reader are verified on a physical
+                  test device (Realme RMX3780). 4K Tier A capture, 60 FPS hardware capture, manual
+                  hardware exposure/ISO/shutter controls, and full Media3 export/gallery sharing are
+                  implemented in code and awaiting broader device testing. On iOS, unsigned builds
+                  and simulator checks pass, while physical iPhone verification is pending.
                 </p>
               </div>
             </div>
