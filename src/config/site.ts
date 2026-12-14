@@ -32,13 +32,21 @@ export const SITE_CONFIG = {
   socialImagePath: '/icon-512.png',
 
   release: {
-    // Set to the official Google Play URL when the app is live
+    // Verified official GitHub Android APK release (v1.0.0)
+    androidReleaseVersion: 'v1.0.0',
+    androidApkUrl:
+      'https://github.com/i-amshifa-06/CreatorLENS/releases/download/v1.0.0/app-release.apk' as
+        | string
+        | null,
+    androidReleasesPageUrl: 'https://github.com/i-amshifa-06/CreatorLENS/releases',
+    androidInstallNote: 'Android installation may require allowing installs from this source.',
+    // Set to the official Google Play URL when the app is live on Play Store
     androidPlayStoreUrl: null as string | null,
-    androidStatus: 'Coming Soon',
+    androidStatus: 'Android APK · v1.0.0',
     // Set to the official App Store URL when iOS is released
     iosAppStoreUrl: null as string | null,
     iosStatus: 'In Development',
-    launchNote: 'CreatorLENS is preparing for launch. Stay tuned.',
+    launchNote: 'Download the official Android APK release (v1.0.0). iOS is currently in development.',
   },
 
   // Configure via .env / Vercel Environment Variables or directly below before launch

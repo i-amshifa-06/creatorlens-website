@@ -1,5 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Clapperboard, Layers, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Clapperboard,
+  Download,
+  Layers,
+  Smartphone,
+  Sparkles,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CameraMockup } from '../components/CameraMockup';
 import { ConceptScreenCard } from '../components/ConceptScreenCard';
@@ -7,6 +15,7 @@ import { DownloadSection } from '../components/DownloadSection';
 import { DualFormatComparison } from '../components/DualFormatComparison';
 import { FeatureCard } from '../components/FeatureCard';
 import { Reveal } from '../components/Reveal';
+import { SITE_CONFIG } from '../config/site';
 import { PREVIEW_SCREENS, PRODUCT_FEATURES } from '../data/content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
@@ -20,12 +29,8 @@ export function HomePage() {
     path: '/',
   });
 
-  const scrollToDownload = () => {
-    const el = document.getElementById('download');
-    if (el) {
-      el.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth' });
-    }
-  };
+  const downloadUrl =
+    SITE_CONFIG.release.androidApkUrl ?? SITE_CONFIG.release.androidReleasesPageUrl;
 
   return (
     <>
@@ -47,7 +52,7 @@ export function HomePage() {
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-[#27272F] bg-[#111116] px-3.5 py-1.5 text-xs font-medium text-[#A78BFA]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Android Launch Preparing &middot; iOS in Development</span>
+                <span>{SITE_CONFIG.release.androidStatus} &middot; iOS {SITE_CONFIG.release.iosStatus}</span>
               </div>
 
               <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
@@ -62,22 +67,29 @@ export function HomePage() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <a
+                  href={downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#8B5CF6] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#7C3AED]"
+                >
+                  <Smartphone className="h-4 w-4" aria-hidden="true" />
+                  <span>Download App</span>
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                </a>
+
                 <Link
                   to="/features"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#8B5CF6] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#7C3AED]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#27272F] bg-[#111116] px-6 py-3 text-sm font-medium text-white transition-colors hover:border-[#8B5CF6]/50 hover:bg-[#17171F]"
                 >
                   <span>Explore Features</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-
-                <button
-                  type="button"
-                  onClick={scrollToDownload}
-                  className="min-h-[44px] cursor-pointer rounded-xl border border-[#27272F] bg-[#111116] px-6 py-3 text-sm font-medium text-white transition-colors hover:border-[#8B5CF6]/50 hover:bg-[#17171F]"
-                >
-                  Coming Soon
-                </button>
               </div>
+
+              <p className="mt-3 text-xs text-[#A1A1AA]">
+                {SITE_CONFIG.release.androidStatus} &middot; {SITE_CONFIG.release.androidInstallNote}
+              </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#A1A1AA]">
                 <span className="flex items-center gap-1.5">

@@ -1,10 +1,21 @@
-import { ExternalLink, Smartphone } from 'lucide-react';
+import { Download, ExternalLink, Smartphone } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { Reveal } from './Reveal';
 
 export function DownloadSection() {
-  const { androidPlayStoreUrl, androidStatus, iosAppStoreUrl, iosStatus, launchNote } =
-    SITE_CONFIG.release;
+  const {
+    androidApkUrl,
+    androidReleasesPageUrl,
+    androidInstallNote,
+    androidPlayStoreUrl,
+    androidStatus,
+    iosAppStoreUrl,
+    iosStatus,
+    launchNote,
+  } = SITE_CONFIG.release;
+
+  const androidDownloadUrl = androidPlayStoreUrl ?? androidApkUrl ?? androidReleasesPageUrl;
+  const isDirectApk = !androidPlayStoreUrl && Boolean(androidApkUrl);
 
   return (
     <section id="download" className="py-20 sm:py-24">
@@ -33,31 +44,46 @@ export function DownloadSection() {
             {/* Platform Status Cards */}
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {/* Android */}
-              <div className="flex flex-col items-center justify-between rounded-2xl border border-[#27272F] bg-[#17171F] p-5">
+              <div className="flex flex-col items-center justify-between rounded-2xl border border-[#8B5CF6]/40 bg-[#17171F] p-5">
                 <div className="flex items-center gap-2 text-sm font-semibold text-white">
                   <Smartphone className="h-4 w-4 text-[#A78BFA]" aria-hidden="true" />
                   <span>Android</span>
+                  <span className="rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#A78BFA]">
+                    {androidStatus}
+                  </span>
                 </div>
-                {androidPlayStoreUrl ? (
+
+                <div className="mt-4 flex flex-col items-center gap-2.5">
                   <a
-                    href={androidPlayStoreUrl}
+                    href={androidDownloadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#8B5CF6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#7C3AED]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#8B5CF6] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#7C3AED]"
                   >
-                    <span>Get on Google Play</span>
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <div className="mt-3">
-                    <span className="inline-flex items-center rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/10 px-3 py-1 text-xs font-medium text-[#A78BFA]">
-                      {androidStatus}
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    <span>
+                      {androidPlayStoreUrl
+                        ? 'Get on Google Play'
+                        : isDirectApk
+                          ? 'Download App'
+                          : 'View GitHub Releases'}
                     </span>
-                    <p className="mt-2 text-xs text-[#A1A1AA]">
-                      Initial release platform. Official Google Play link will appear here at launch.
-                    </p>
-                  </div>
-                )}
+                  </a>
+
+                  {isDirectApk && (
+                    <a
+                      href={androidReleasesPageUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs text-[#A78BFA] transition-colors hover:text-white"
+                    >
+                      <span>View release notes on GitHub</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  )}
+
+                  <p className="text-xs leading-relaxed text-[#A1A1AA]">{androidInstallNote}</p>
+                </div>
               </div>
 
               {/* iOS */}
@@ -71,7 +97,7 @@ export function DownloadSection() {
                     href={iosAppStoreUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#8B5CF6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#7C3AED]"
+                    className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#8B5CF6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#7C3AED]"
                   >
                     <span>Download on App Store</span>
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />

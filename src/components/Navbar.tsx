@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Download, Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
+
+  const downloadUrl =
+    SITE_CONFIG.release.androidApkUrl ?? SITE_CONFIG.release.androidReleasesPageUrl;
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -20,18 +21,6 @@ export function Navbar() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileOpen]);
-
-  const handleGetAppClick = () => {
-    setMobileOpen(false);
-    if (location.pathname === '/') {
-      const el = document.getElementById('download');
-      if (el) {
-        el.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth' });
-        return;
-      }
-    }
-    navigate('/#download');
-  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#27272F]/80 glass-surface">
@@ -78,13 +67,15 @@ export function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden items-center md:flex">
-          <button
-            type="button"
-            onClick={handleGetAppClick}
-            className="cursor-pointer rounded-lg bg-[#8B5CF6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#7C3AED]"
+          <a
+            href={downloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#8B5CF6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#7C3AED]"
           >
-            Get the App
-          </button>
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>Download App</span>
+          </a>
         </div>
 
         {/* Mobile Hamburger */}
@@ -129,13 +120,16 @@ export function Navbar() {
                   {item.label}
                 </NavLink>
               ))}
-              <button
-                type="button"
-                onClick={handleGetAppClick}
-                className="mt-2 min-h-[44px] w-full cursor-pointer rounded-lg bg-[#8B5CF6] px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-[#7C3AED]"
+              <a
+                href={downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#8B5CF6] px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-[#7C3AED]"
               >
-                Get the App
-              </button>
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download App</span>
+              </a>
             </div>
           </motion.div>
         )}
