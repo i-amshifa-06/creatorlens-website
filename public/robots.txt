@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Automatically generated with your configured production URL during `npm run build`
+Sitemap: https://YOUR-VERCEL-PROJECT.vercel.app/sitemap.xml
